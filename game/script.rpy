@@ -7,7 +7,7 @@ default endings = 0
 default lie = 0
 default truth = 0
 default saidsorry = False
-
+default collectedtapes = []
 init python:
     # How much people trust Ben: truths told minus lies told.
     # A function, so it is worked out fresh every time it is used.
@@ -24,33 +24,14 @@ label start:
     play music "audio/Music/Boot Camp/boot_camp.mp3" volume 0.5 
     scene stage1 with None
     # chapter 0 
-    "Rot. Mold. Decay."
-    scene satgescene9 with None
-    BEN "I keep repeating these words to myself."
-    BEN "It reminds me of where I belong....."
-    BEN "I don't belong here..."
-    BEN "I never did..."
-    # water drop sound
-    # water on bens face
-    BEN "What the?"
-    #show ceiling water leaking
-    BEN "I'll kill you!"
-    # another drop
-    BEN "Whatever"
-    # splash splash up to door pants get wet
     menu:
         "Open The door":
             jump continuedoor
         "Don't":
             jump end01
 label continuedoor:
-    scene ani2_background with None
-    "I need to push myself"
-    "The future is scary though."
-    "What if i just keep living this lie."
-    "Will everyone treat me the same?"
-    "Or will I lose everyone?"
-    #Turn door handle is in hand
+    #walk up to the door
+    #Turn door handle in his hand
     BEN "..."
     #knocking sound effect 
     BEN "OPEN UP ITS THE ARMY!"
@@ -66,12 +47,11 @@ label continuedoor:
     Q "I waited all morning in the mess hall for you!"
     Q "You better have a goode excuse for not showing up!"
     Q "because I am going to kick your fucking ass!"
-    Q2 "Ben this is a perfect opportunity! Have you ever lied before?"
+    Q2 "Ben this is a perfect opportunity! Remember our leassons on lying?"
     #ed punch sam (playful)
     Q2 "oww"
-    BEN "..."
-    Q "...."
-    Q2 "It's real simple actually let me teach you!"
+    BEN "Calm down both of you"
+    Q "I AM THE ONE TALKING HERE!"
     menu:
         "Let him teach you":
             jump lietutorial
@@ -79,20 +59,30 @@ label continuedoor:
             jump skiplietutorial
     
 label lietutorial:
-    ED "I didn't ask for you to come over here and lecture me!"
-    Q2 "Lying is something that comes natrually to most people like ED over here!"
+    ED "DON'T IGNORE ME!"
+    ED "Ben answer me now!"
+    jump skiplietutorial
+label lietutorial1:
+    # cut to brightned image of room with Ben and ED and SAM banner drapped across LYING SCHOOL. and blackboard with stuff on it 
+    # lie tutorial maybe other flashback throughout the chapter reveal more about there relationship prior to the fight
+    ED "Alright any questions?"
+    SAM "Lying is something that comes natrually to most people ben!"
     ED "Hey!"
-    Q2 "When you lie and get caught it can damage your credibility."
-    Q2 "The bigger the lie the more damage it will take."
-    BEN "Makes sense."
+    SAM "Did i mention your name?"
+    SAM "Alright moving on if you are captured by an evil guy should you tell the truth."
+    BEN "Yes!"
     ED "Are we in kindergarden?"
-    Q2 "When you get low credibility you should probably not lie as much"
+    SAM "When you lie too much, the bad guys won't belive you."
     BEN "Why?"
-    Q2 "If you lie too much noone will trust you."
-    BEN "Maybe I should tell the truth more often than..."
-    ED "Can we get back to the topic at hand!!"
-    ED "You two are really the worst people are worked with."
-    ED "You are both losers, idiots, fools, pawns."
+    SAM "Because they will realize you are lying."
+    BEN "Woah I never thought about that."
+    ED "Are you that dull? Did they really let you join the army."
+    BEN "I am."
+    $ collectedtapes.append("trainingtape")
+    # cut back to room
+    "I feel like I am remembering this wrong..."
+    "Did I really say that?"
+    jump itchycontinueshirt
     
 label skiplietutorial:
     ED "ENOUGH OF THIS!"
@@ -105,10 +95,10 @@ label skiplietutorial:
     ED "Till the doors were closed!"
     ED "You promissed both of you..."
     SAM "We know its just that-"
-    ED "What were you too scared to come?"
-    SAM "Please...."
+    ED "What is it have something to tell the class samuel?"
+    SAM "..."
     ED "It is kinda funny actually ben!"
-    ED "Seeing you stumble around, break the door handle."
+    ED "Seeing you stumble around like an idiot."
     menu:
         "...":
             jump insultcontinue
@@ -121,7 +111,7 @@ label insultcontinue:
     ED "Seeing your uniform get soaked while you stand there like an idiot."
     SAM "We are all scared here ed its not funny please!"
     ED "You know what will be funny?"
-    ED "Seeing your uniform soaked in your own blood."
+    ED "Seeing you act like this during a real mission. Watching your uniform get soaked in your own blood"
     #approach ben
     SAM "Stop!"
     ED "Are you even listining or are you just going to stay quiet like always."
@@ -149,13 +139,14 @@ label firsttruthoption:
         SAM "..."
         ED "You break a promise and all you can say is that you had a panic attack?"
         ED "You don't think I was worried."
-        SAM "We are all worreid!"
+        SAM "We are all worried!"
         # Ben gets angry
-        ED "We?"
+        ED "We? WE?"
         ED "Have you ever considered my feelings?"
-        SAM "Your feelings?"
-        ED "Guess not."
+        SAM "Don't do this, you know we care about eachother"
+        ED "If you really cared about me you would have showed up."
         ED "Waiting in a cold damp room only gets you so far..."
+        ED "Sometimes you have to take action before waiting!"
         # Approach ben grab his collar
         ED "This world is a rotten place ben."
         SAM "Don't -"
@@ -254,17 +245,59 @@ label projectorroomseat:
     # black screen fade 
     # nothing else just ben white background 
     "My head is spinning"
-    "I am all wet now...."
-    "Let me take my uniform off"
-    # clothes take off sound effect show him white undershirt
+    "A whole week of training on how to lie lead to this."
+    "Maybe it wasn't too much of a waste. Should I remember how to lie?"
+    menu:
+        "Remember how to lie":
+            jump lietutorial1
+        "Its probably not that important":
+            jump itchycontinueshirt
+
+label itchycontinueshirt:
+    "Aaagh this feels so itchy"
+    # Shirt flies off 
+    # in t-shirt
+    "This is kinda embarrassing..."
+    # "Too much skin!" show in small text box
+    "I have no idea were to get new clothes...."
     "Whatever happens I will continue moving forward."
-    
+    # walk forward 
+    # bump into door
+    BEN "Ooof"
+    #dust off of wall 
+    #reveal door with image of camera on it
+    BEN "Was this always here?"
+    # turn door knob animation of it opening into room a empty desk with a key on it lone single light(the main menu) 
+    BEN "A hidden room!"
+    # walk over to table
+    BEN "The conspiracies were true!"
+    BEN "A torture chamber!"
+    if not collectedtapes:
+        BEN "Wait no.... there is no sawblades here."
+        BEN "This can be a cool hideout room for all three of us!"
+        BEN "All three......."
+        BEN "Wait no the mission, I need to focus. I can't mess up"
+        BEN "I guess I will come back to this later"
+    else:
+        #single tape sits on table
+        BEN "What's this?"
+        # pick up tape and flip it over it is labeled "Training Ben"
+        BEN "Training ben.....that's kinda funny its my name!"
+        BEN "Wait....this is dated for yesterday..."
+        BEN "This really is a torture chamber!!"        
+        BEN "WHO THE HELL RECORDED ME!"
+
+
+
+    # turn around bump into someone
+    Q4 "Ben?"
+    BAG "Gah another hinderance!"
+
 
     scene drillsargpickup with None
-    "Well at least I can finally sit down."
     
     scene 0drillsargpickupstart with None
-    "Almost distracts me from the fact that I forgot to put on my uniform this morning."
+    "Almost distracts me from the fact that I am sitting here in just a t-shirt."
     "The soldiers all sit in rows of chairs, laid out in a linear sequence, ridged but not sturdy."
     "The room is packed with soldiers and people."
     scene anistagescene
