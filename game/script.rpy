@@ -26,41 +26,37 @@ label start:
     # chapter 0 
     menu:
         "Open The door":
-            jump continuedoor
+            pass
         "Don't":
             jump end01
 label continuedoor:
-    #walk up to the door
-    #Turn door handle in his hand
-    BEN "..."
-    #knocking sound effect 
-    BEN "OPEN UP ITS THE ARMY!"
+    #Show just a door
+    #Turn door handle doesn't open
+    #breath in 
+    # bang bang bang
+    Q3 "OPEN UP ITS THE ARMY!"
     # foot steps
     Q "That isn't who i think it is, is it?"
-    # peak through broken door hole
-    Q "Ben?"
-    Q2 "Did you say ben!?"
-    Q2 "HEY! BEN! HEY!!"
-    Q "*sigh*"
-    # door open revealing sam WHO IS Q2 and ed who is Q1
-    Q "BEN! Where were you all morning!"
-    Q "I waited all morning in the mess hall for you!"
-    Q "You better have a goode excuse for not showing up!"
-    Q "because I am going to kick your fucking ass!"
-    Q2 "Ben this is a perfect opportunity! Remember our leassons on lying?"
-    #ed punch sam (playful)
-    Q2 "oww"
-    BEN "Calm down both of you"
-    Q "I AM THE ONE TALKING HERE!"
+    # door creeks open
+    Q "Ben?! Boy do I have things to say to you."
+    BEN "Yeah... I am finally here!"
+    #sam comes in hand over eds shoulders
+    Q2 "HEY! BEN! HEY!! YOU ARE FINALLY HERE!!"
+    #ed shoves off shoulders
+    Q "Don't touch me!"
+    # show ed angry
+    #sam spins or something when shoved off landing on feet
+    # Q2 and ed who is Q1
+    Q "I waited all morning for you ben!"
+    Q "You better have a good excuse for not showing up!"
     menu:
-        "Let him teach you":
-            jump lietutorial
-        "Stop this tomfoolery":
+        "I was not feeling well.":
             jump skiplietutorial
-    
-label lietutorial:
-    ED "DON'T IGNORE ME!"
-    ED "Ben answer me now!"
+        "...":
+            pass 
+    "I don't have a good excuse...."
+    Q "DON'T IGNORE ME!"
+    BEN "GAH-"
     jump skiplietutorial
 label lietutorial1:
     # cut to brightned image of room with Ben and ED and SAM banner drapped across LYING SCHOOL. and blackboard with stuff on it 
@@ -85,160 +81,145 @@ label lietutorial1:
     jump itchycontinueshirt
     
 label skiplietutorial:
-    ED "ENOUGH OF THIS!"
-    SAM "Ed..."
-    ED "SHUT IT!"
-    ED "I put up with you two all week!"
-    ED "I really needed both of you to be here for me this morning!"
-    ED "I expected samuel not to show up but YOU. YOU!"
-    ED "I waited and waited for you ben...."
-    ED "Till the doors were closed!"
-    ED "You promissed both of you..."
-    SAM "We know its just that-"
-    ED "What is it have something to tell the class samuel?"
-    SAM "..."
-    ED "It is kinda funny actually ben!"
-    ED "Seeing you stumble around like an idiot."
+    Q "ENOUGH OF THIS!"
+    Q2 "Ed..."
+    # approach step forward
+    ED "I put up with you two all week long!"
+    ED "You promissed you would show up today on time ben."
+    Q2 "I am sure ben has a resonable reason for not showing up..."
+    ED "Do YOU have a reason for not showing up samuel?"
+    SAM "...." 
+    ED "Maybe I can help jog your memory."
+    # samuel takes a step back he steps forward
+    ED "YOU both agreed to meet ME in the mess hall."
+    ED "YOU both kept me waiting there for hours..."
+    ED "Until the doors closed..."
+    # ED approach ben another step       
+    ED "You both lied to me!"
+    SAM "Ben would never lie on purpose! You know that's true"
+    ED "So you would lie to me on purpose."
+    "..." # center on bens face zoom in background darkness
+    "Rot....Mold....Decay...."
+    "Maybe I should tell them the truth..."
     menu:
-        "...":
-            jump insultcontinue
         "I am sorry.":
-            jump sorrytoed
-label sorrytoed:
-        $ saidsorry = True
-        ED "I SAID SHUT IT"
-label insultcontinue:
-    ED "Seeing your uniform get soaked while you stand there like an idiot."
-    SAM "We are all scared here ed its not funny please!"
-    ED "You know what will be funny?"
-    ED "Seeing you act like this during a real mission. Watching your uniform get soaked in your own blood"
-    #approach ben
-    SAM "Stop!"
-    ED "Are you even listining or are you just going to stay quiet like always."
-    ED "Ben, were the hell were you all morning! NO lying got it!"
-
+            $ saidsorry = True
+            ED "If you were sorry you wouldn't have waited this long to say it."
+            pass        
+        "...":
+            pass    
+    ED "...hufff.....hufff......"
+    ED "All this yelling is making me tired."
+    SAM "How about we call it even like last time and..."
+    ED "No...No more games... I am sorry samuel but not this time."
+    ED "I need to fix all my problems...alone this time starting with YOU."
+    # point to ben
+    ED "Ben answer me now! Why did you not show up today!"
 label firsttruthoption:
     menu:
         "I had a panic attack":
-            jump panicattack
+            pass
         "I did show up you just weren't there":
             jump showedup
-
-    
-    
-    label panicattack:
-        $ truth += 1
-        BEN "I......I......i...."
-        ED "I?"
-        BEN "I had a panic attack...."
-        SAM "Ben-"
-        BEN "I didn't want to wake up....."
-        BEN "So I stayed in bed till the quartermaster...."
-        ED "That's it?"
-        BEN "..!"
-        SAM "..."
-        ED "You break a promise and all you can say is that you had a panic attack?"
-        ED "You don't think I was worried."
-        SAM "We are all worried!"
-        # Ben gets angry
-        ED "We? WE?"
-        ED "Have you ever considered my feelings?"
-        SAM "Don't do this, you know we care about eachother"
-        ED "If you really cared about me you would have showed up."
-        ED "Waiting in a cold damp room only gets you so far..."
-        ED "Sometimes you have to take action before waiting!"
-        # Approach ben grab his collar
+    $ truth += 1
+    BEN "I......I......i...."
+    ED "I?"
+    BEN "I had a panic attack...."
+    SAM "Ben-"
+    BEN "I didn't want to wake up....."
+    BEN "So I stayed in bed till...."
+    ED "..."
+    ED "That's it?"
+    BEN "..!"
+    SAM "..."
+    ED "You break a promise and all you can say is that you had a panic attack?"
+    ED "Pathetic I was panicking too you know"
+    # ball hands into fists
+    SAM "Don't do this, you know we care about each other"
+    ED "If you really cared about me you wouldn't have left me alone."
+    ED "I sat there waiting till I was kicked out, my head in my hands"
+    ED "I learned my lesson, this time I won't wait!"
+    # Approach ben grab his collar
+label rottenrant:
         ED "This world is a rotten place ben."
-        SAM "Don't -"
-        ED "AND YOUR THE MOST ROTTEN OF THEM ALL"
         # full sprite of ben being held up by collar scowel on face 
-        SAM "Put him down!"
+        ED "AND YOUR THE MOST ROTTEN OF THEM ALL"
         menu:
             "Punch":
                 jump strugglebenheld
             "Don't Punch":
                 jump benstruggle0
 label benstruggle0:
-        SAM "Think about how ben is feeling right now!"
-        ED "Is that all you care about?"
-        # Push ben down
+        SAM "Put him down this isn't a game anymore!"
+        #sam runs up to ed prying at ben
+        SAM "We don't want to be court marshalled please...let....goo"
+        # Struggle ben falls out of grip
         ED "Actions speak louder than words ben!"
-        ED "No matter how much you lie or tell the truth"
-        ED "It won't change what happened this morning"
+        ED "No matter how much you lie or tell the truth."
+        ED "It won't change a thing."
         # Ed walks away ben on floor
-        if saidsorry == False:        
-            ED "I hope I am not put in the same squad with a loser as you."
+        if saidsorry == True:        
+            ED "If you really are sorry, keep your distance from now on..."
             # ed walks away
+            SAM "Yeah run away jerk!"
+            SAM "You alright ben...."
+            BEN "..."
+            SAM "I am happy you told the truth. We should give him some time"
+            # full sprite samuel reaching hand out to ben soaked in water
+            SAM "and than we both should apologize, together this time."
+            # show both of them up soaked in water
+            SAM "I am going to clean myself off first though..I got pretty wet during the argument."
+            #samuel runs off
         else:
             # ed walks away
             # sam runs over to ben soaked in water
             SAM "Are you alright ben?"
-            BEN "Yeah... I will be fine."
+            BEN "Yeah..."
             SAM "We should give him some time to cool off..."
-            # full sprite samuel reaching hand out to ben soaked in water
-            SAM "I am happy you told the truth."
-            SAM "We might be able to fix this.....together"
+            SAM "I am happy you didn't hit him."
+            # ben gets up
+            SAM "We might be able to fix this.....together"            
+            SAM "I... I am going to wash myself off I got covered in dirty water."
+            # samuel runs off
+            
         jump projectorroomseat
 label strugglebenheld:
     # screen flash sound effect
-    # cut to ed on the floor brusied eye
+    SAM "aaah fuck.."
+    # cut to ed on the floor brusied eye bloody water on floor
     if saidsorry == False:
         ED "Is this your idea of being sorry?"
-        ED "Guess I shouldn't have trusted you."
+        ED "At least you are able to take action for yourself."
         $ truth = max(0, truth - 1)
-        
     else:
         ED "You....."
     #ed runs away
-    # sam looks defeated horrified face
+    # sam looks defeated dread horrified face sitting in bloody water
     SAM "..."
     menu:
+        "I am sorry" if False:
+            pass
         "Leave samuel alone":
             jump projectorroomseat
 
 
     label showedup:
         $ lie += 1
+        "That...I am just as rotten as they are."
         BEN "I......I......i...."
         ED "I?"
         BEN "I did show up! You were the one that didn't show up!"
-        ED "Pffft"
-        SAM "Ben, maybe we need another lesson on lying."
-        ED "Your right, samuel! He does need another leasson in lying"
-        ED "Let me take it a bit more slower to get you up to speed."
-        # Approach ben smirking
-        ED "So wen youu wie you nweed to put in a widdle more effort."
-        ED "You nweed too come up wit a gwood wie."
-        ED "If you cawnt come up wit a gwood wie than downt wie."
-        BEN "Is this a joke to you?"
-        ED "You both are losers."
-        SAM "Dude."
-        ED "Braindead losers."
-        ED "I wasted my entire week hanging out with you two."
-        SAM "You don't mean that..."
-        ED "I don't?" # smile
-        #walk to samuel 
-        ED "Since when do you get to tell me how to feel?"
-        #reach for samuel 
-        #slap sound effect
-        # sam looks pissed 
-        SAM "HANDS OFF!"
-        ED "If I knew you would fight back, I would have played dirty"
-        #Kick water onto bens pants
-        BEN "Hey!"
-        if saidsorry == True:
-            ED "I will let you and piss boy figure out what you did wrong."
-            ED "Come back when you are ready to apologize."
-        BEN "I did not piss myself!"
-        # ed leaves
-        SAM "I.....I need to cool off"
-        if saidsorry == True:
-            SAM "After that we both should apologize...."
-            SAM "He was really hurt by us not showing up I can tell."
-            SAM "That doesn't mean he should have acted the way he did..."
-            SAM "Listen ben the truth may hurt but.....try not to lie"
-        # walks off
-        "Did lying get me off the hook?"
+        ED "Are you joking, at a time like this."
+        SAM "Ben...."
+        # ED Approach ben 
+        ED "Our friendship, Our worries together, Our struggles."
+        ED "All one big joke."
+        # ed looks down for a second than back up his hat covering his eyes
+        ED "Why did I waste my entire week hanging out with you two losers?"
+        BEN "..."
+        BEN "(No matter what I want to say nothing will come out.)"
+        ED "Don't come looking for me..."
+        #Ed walks away
         jump projectorroomseat
 
 label projectorroomseat:
@@ -262,129 +243,130 @@ label itchycontinueshirt:
     "I have no idea were to get new clothes...."
     "Whatever happens I will continue moving forward."
     # walk forward 
-    # bump into door
-    BEN "Ooof"
-    #dust off of wall 
+    # walk up to door
+    "..."
     #reveal door with image of camera on it
-    BEN "Was this always here?"
     # turn door knob animation of it opening into room a empty desk with a key on it lone single light(the main menu) 
-    BEN "A hidden room!"
-    # walk over to table
-    BEN "The conspiracies were true!"
-    BEN "A torture chamber!"
-    if not collectedtapes:
-        BEN "Wait no.... there is no sawblades here."
-        BEN "This can be a cool hideout room for all three of us!"
-        BEN "All three......."
-        BEN "Wait no the mission, I need to focus. I can't mess up"
-        BEN "I guess I will come back to this later"
-    else:
-        #single tape sits on table
-        BEN "What's this?"
-        # pick up tape and flip it over it is labeled "Training Ben"
-        BEN "Training ben.....that's kinda funny its my name!"
-        BEN "Wait....this is dated for yesterday..."
-        BEN "This really is a torture chamber!!"        
-        BEN "WHO THE HELL RECORDED ME!"
+    BEN "..."
+    # walk over to table 
+    # sit down
+    BEN "I might have messed up......."
+    BEN "If...I did something diffrent maybe...."
+    BEN "We can be friends again..."
+    BEN "...."
+    # cut to showing behind ban sultan is there 
+    Q4 "You want a cig bro?"
+    # jolt up
+    BEN "Wuh!?"
+    Q4 "I smoke here sometimes, didn't think you'd be here bro"
+    Q4 "You look pretty out of it you sure you are alright bro?"
+    BEN "Y-yeah..."
+    Q4 "The sarg just got here, I got to head back bro"
+    #puts out cig by tossing it into empty trash can
+    #walks away
+    BEN "How did you...nevermind....I better get going."
+    #fade out
+    # new scene drill sarg at front focus on porjector samuel and ben sit next to each toher 
+    DRI "Men, these are the facts as I understand them!"
+    DRI "One: approximately 5 hours ago a class A event occurred near a residenital block in virginia."
+    DRI "Two: A Incident Relief Division was sent to investigate the scene"
+    DRI "Three: We lost contact with the relief division."
+    DRI "Any questions before we continue?"
 
+    SAM "Yes! Yes! I have a question!"
+    DRI "Yes meatbag...."
+    SAM "Do you have an actual plan here."
+    DRI "Any OTHER questions. Preferably not done an idiot"
 
+    BAG "....the projector......."
+    DRI "What? Speak up!"
+    BAG "....."
 
-    # turn around bump into someone
-    Q4 "Ben?"
-    BAG "Gah another hinderance!"
+    "Why is that guy wearing a bag on his head..."
+    "I want to unmask him..."
 
-
-    scene drillsargpickup with None
+    DRI "This projector right here is the key."
+    DRI "I don't care for the science behind it...and neither should you."
+    DRI "These tapes it plays are capable of playing sounds at a high frequencies."
+    DRI "Using echo location like bats we will be able to find out were the other team is." 
     
-    scene 0drillsargpickupstart with None
-    "Almost distracts me from the fact that I am sitting here in just a t-shirt."
-    "The soldiers all sit in rows of chairs, laid out in a linear sequence, ridged but not sturdy."
-    "The room is packed with soldiers and people."
-    scene anistagescene
-    "A thud sound is made from the front of the room. A metallic box item is placed on the table"
-    "the box having a single lens at the front of it and two films atop of it."
-    scene 0drillsargpickupstart0
-    "The box is dusty; it looks familiar but it is alien to me. As I deliberate on this"
-    "a clicking sound plays, and after a moment the room goes quiet."
-    "a soft hum starts emanating from the machine."
-    scene projector_hum_animation 
-    "The box whirls to life, it clicks for a second, and then for only a second there was nothing. Another hitch and there was light."
-    show dim_overlay onlayer dimming_layer
-    "The light in the room dims, the creaking of the chairs stop" 
-    "a familiar figure stands directly infront of the light. Ridged and firm"
-    "the familiar figure stands at attention,"
-    "and another hitch is herd from the box."
-    scene burn1drillsargpickup
-    "The light shines bright as the box shows a singular video of a beam." 
-    "A beam with the power to destroy cities..."
-    "The silence is broken when drill sergeant Jones begins speaking "
+    SAM "Ooooh ohh another question!"
+    DRI "YOU WILL NOT SPEAK UNLESS SPOKEN TO DO YOU UNDERSTAND!"
+    SAM "YES SIR!"
+    DRI "DROP DOWN AND KEEP DOING PUSHUPS UNTIL THIS MEETING ENDS"
+    SAM "SIR YES SIR!"
 
-    DRI "Men, these are the facts as I understand them: approximately 5 hours ago a class A event occurred near Ruckersville Virginia."
-    DRI "We promptly sent a Incident Relief Division to investigate the scene and received reports of a rift in the earth opening up "
-    DRI "and several sightings of unknown creatures before we lost contact due to power outages."
-    DRI "You will have two jobs: one team's job will be to find out what happened to the team and to terminate every threat,"
-    DRI "and the other team will be in charge of securing a suspected target that caused this mess."
-    DRI "This is not simply a security problem anymore as fellow members of the army and civilians lives are at stake."
-    DRI "I have full confidence in all of you; you are the best unit in the force and I expect you will be ready."
-
-    "The room remains silent with no one but me moving there eyes from the Sargent as he talks" 
-    "there is a tense anticipation for what he will say next."
-    DRI "This box here is a projector, here is of upmost importance, while it may look mundane and normal…"
-    "he takes out the tape and a sound begins playing"
-    DRI "But These tapes it plays are capable of playing sounds at a higher decibel frequency than humans can hear."
-    DRI "These tapes right here do contain image data, but they also contain data that will play sounds at high decibels" 
-    "that are able to plug these rifts."
-    DRI "I am not to well versed in the science behind it, but I am told if this tape is played at the center of one of these rifts,"
-    DRI "they may close and return to normal. Therefore this tape will be designated as a class A important object."
-
-    "As I look at the projector I notice a hitch in it."
-    "The projector seems to stall for a second before starting up again."
-    DRI "We are to deploy to a nearby military base tonight. We won’t close these rifts tonight"
-    "as we still need a key component to making this technology work."
-    DRI "You will be briefed further on this situation during the beginning of the mission tonight."
-    DRI "You will also receive authorization to classified information.If you are unable to keep a secret please see me." 
-    "That is all You are hereby dismissed."
+    # sam doing pushups 
+    DRI "Now as for the scary part."
+    # projector wirrs to life screen 
+    # town in ruin 
+    DRI "Tornados big ones."
+    DRI "We are not sure why or when they showed up."
+    #flickering red 
+    # sparks 
+    DRI "SHIT!"
+    #sam falls flat doing pushups 
+    # picks up projector screen still flickering
+    DRI "Someone unplug this!"
+    # ben gets up heads to unplug it
+    "If the projector goes out the mission fails..."
+    # ben runs over gets out of chair
+    #sparks in hand drops on table 
+    DRI "ACK-"
+    #white light
+    #show ben on floor drill sarg shocket
+    BEN "...."
+    DRI "You dirtbag what was your name again."
+    menu:
+        "Benjamin":
+            pass
+        "???" if False:
+            pass        
+    DRI "Slip-rag is it? Well I guess you are slippery"
+    BEN "It's--nevermind"
+    DRI "Well either way you caused this mess."
+    DRI "We need the projector fixed, your name is going in the report if you don't fix it by dawn"
+    DRI "You are dismissed."
     hide dim_overlay onlayer dimming_layer 
     show light_turning_on_effect 
-    scene stage1unplug_animation 
-
-    "As the lights turn on and the room so does the sound, people start talking amongst themselves"
-    "some personal start leaving the room."
-    "I feel a slight tap on my shoulder it is from one of my “friends” private Samuel."
-    SAM "Psst hey Benjerman"
-    "he then hands me a sheet of paper"
-    SAM "I was told you would like this it is a report on what happened, there is some stuff in there that I can’t even understand."
-    "I feel the sheet fall on my lap as he places it there."
-
-    "I look up at the projector it hitches again as the drill Sargent messes with the plug trying to unplug it."
-    "He moves it back and forth in a wiggling motion but it seems to be stuck."
-    "It eventually pops out and a spark occurs at the outlet and the projector starts heating up and smoking."
-    DRI "..."
-    "The drill sargent looks visibly concerned and than looks directly at me staring at him."
-    DRI "You, meatbag your just who I need!"
-
-    "I arrive at his location he looks down at me with a scowl."
-    DRI "This projector is broken, I am not sure how it broke and it looks like your not doing anything of importance" 
-    "therefore your in charge of fixing it"
-    "I look at him semi annoyed, he looks back"
-    DRI "do you understand what you need to do?"
-    BEN "yes sir!"
-    DRI "sound off like you got a pair"
-    BEN "SIR YES SIR"
-    DRI "good you are dismissed."
-
-    "As I turn around I notice two people sitting in there seats, prehaps I should talk to one of them and ask them for help."
-
+    # room from earlier  
+    # ben is sitting down with sam and the projector on the table ben hands in head
+    SAM "Look man I know your down but I think we can work through this together"
+    SAM "He said this projector made sounds right?"
+    SAM "Man this thing is old"
+    SAM "Maybe these knobs do something"
+    BEN "Don't break it even more."
+    SAM "Got nothing left to lose anyway..."
+    # he  flipped the motor lamp to the rewind position 
+    # nothing happens
+    # he flips the on switch
+    # film rewinds backwards fast
+    # film starts flapping 
+    SAM "Ohh!"
+    SAM "OOOOOH!"
+    BEN "What?"
+    SAM "It was like my life just flashed before my eyes!"
+    BEN "Mmmhmm"
+    SAM "No really look we can really rewind time!"
+    BEN "...."
+    # open save menu
+    BEN "What are you talking about..."
+    SAM "WE ARE SUPERHEROS!"
+    BEN "I don't have time for your games please just give me some time to think..."
+    SAM "Alright...I am sorry...I will try to find help..."
+    # sam walks out
+    # Ben is alone 
+    "Alright...I have no idea how to use this thing....I will need some help..."
+    "Let me think....I didn't really talk to that much people...."
+    "There was that guy that found my hidden room....and the guy with the bag on his head...."
     scene empty_stage_animation with None
     show light_turning_on_effect
-    "I realize my contacts are not in ..."
-    "My body feels lighter, I should get my bearings.."
 
 label intreactivesection01:
     menu:
-        "Talk to the man in the front seat":
+        "Talk to the person with the cigar.":
             jump FrontSeat
-        "Talk to the man in the back seat":
+        "Talk to the person with the bag on his head":
             jump BackSeat
         "Ask the drill sergeant to go over it again":
             jump DrillSergeantTalk
